@@ -15,7 +15,7 @@ st.set_page_config(
     page_title="Dasbor Pemantauan Usaha & Biaya Produksi - Dapoer Cia",
     page_icon="📊",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="auto"
 )
 
 try:
@@ -25,12 +25,17 @@ except Exception:
 
 embed_css = """
     header[data-testid="stHeader"] { display: none; }
-    .block-container { padding-top: 1.2rem; padding-bottom: 1.5rem; }
+    .block-container { padding-top: 1rem; padding-bottom: 1.5rem; }
     footer { visibility: hidden; }
 """ if is_embed else ""
 
+PLOTLY_CONFIG = {
+    "displayModeBar": False,
+    "responsive": True
+}
+
 # ==============================================================================
-# 2. TIPOGRAFI (HEADLINE, SUB-HEADLINE, ISI) & GAYA VISUAL
+# 2. TIPOGRAFI & CSS RESPONSIF (DESKTOP, NAVBAR TERBUKA, & HP)
 # ==============================================================================
 st.markdown(
     f"""
@@ -39,10 +44,10 @@ st.markdown(
 
         {embed_css}
 
-        /* Ruang konten utama lebih lega */
+        /* Ruang konten utama responsif */
         .block-container {{
-            padding-left: 2rem;
-            padding-right: 2rem;
+            padding-left: 1.6rem;
+            padding-right: 1.6rem;
             max-width: 1380px;
         }}
 
@@ -55,7 +60,7 @@ st.markdown(
         /* Brand Sidebar (Headline Khas Tanpa Emotikon) */
         .sidebar-brand {{
             font-family: 'Sora', sans-serif;
-            font-size: 1.72rem;
+            font-size: 1.68rem;
             font-weight: 800;
             color: #0f172a;
             letter-spacing: -0.03em;
@@ -69,16 +74,16 @@ st.markdown(
             color: #1d4ed8;
         }}
 
-        /* 1. HEADLINE UTAMA HALAMAN (Di Tengah, Tanpa Periode) */
+        /* 1. HEADLINE UTAMA HALAMAN (Di Tengah, Responsif) */
         .header-wrapper {{
             text-align: center;
-            padding: 0.35rem 0 1.1rem 0;
+            padding: 0.3rem 0.5rem 1rem 0.5rem;
             border-bottom: 1px solid #e2e8f0;
-            margin-bottom: 1.3rem;
+            margin-bottom: 1.2rem;
         }}
         .dash-headline {{
             font-family: 'Sora', sans-serif;
-            font-size: 1.95rem;
+            font-size: clamp(1.32rem, 2.3vw, 1.95rem);
             font-weight: 800;
             color: #0f172a;
             letter-spacing: -0.025em;
@@ -87,7 +92,7 @@ st.markdown(
         }}
         .dash-subtitle {{
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.05rem;
+            font-size: clamp(0.95rem, 1.3vw, 1.08rem);
             font-weight: 700;
             color: #1d4ed8;
         }}
@@ -95,7 +100,7 @@ st.markdown(
         /* 2. SUB-HEADLINE (Judul Bagian & Grafik) */
         .dash-subheadline {{
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.2rem;
+            font-size: clamp(1.04rem, 1.45vw, 1.2rem);
             font-weight: 700;
             color: #1e3a8a;
             line-height: 1.35;
@@ -103,17 +108,28 @@ st.markdown(
             margin-bottom: 0.25rem;
         }}
 
+        /* Judul Kecil di Atas Masing-Masing Grafik (Anti-Tabrakan dengan Legenda) */
+        .chart-card-title {{
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 0.35rem;
+            margin-bottom: 0.25rem;
+            line-height: 1.3;
+        }}
+
         /* 3. ISI / DESKRIPSI (Keterangan Grafik) */
         .dash-body {{
             font-family: 'Inter', sans-serif;
-            font-size: 0.93rem;
+            font-size: 0.92rem;
             font-weight: 400;
             color: #475569;
             line-height: 1.6;
-            margin-bottom: 0.9rem;
+            margin-bottom: 0.85rem;
         }}
 
-        /* Keterangan Kecil (Untuk Instruksi Filter Tabel / Unduhan) */
+        /* Keterangan Kecil */
         .dash-caption-small {{
             font-family: 'Inter', sans-serif;
             font-size: 0.82rem;
@@ -123,41 +139,43 @@ st.markdown(
             margin-bottom: 0.55rem;
         }}
 
-        /* Kartu KPI Kustom (Tinggi Seragam & Anti-Terpotong) */
+        /* Kartu KPI Kustom (Responsif saat Navbar Dibuka maupun di HP) */
         .kpi-card {{
             background-color: #ffffff;
             border: 1px solid #e2e8f0;
             box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
             border-radius: 12px;
-            padding: 15px 16px;
-            min-height: 124px;
+            padding: 13px 14px;
+            min-height: 116px;
             height: 100%;
+            margin-bottom: 0.5rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }}
         .kpi-label {{
             font-family: 'Inter', sans-serif;
-            font-size: 0.83rem;
+            font-size: 0.81rem;
             font-weight: 600;
             color: #64748b;
-            margin-bottom: 6px;
-            line-height: 1.3;
+            margin-bottom: 5px;
+            line-height: 1.25;
         }}
         .kpi-value {{
             font-family: 'Sora', sans-serif;
-            font-size: 1.5rem;
+            font-size: clamp(1.15rem, 1.55vw, 1.45rem);
             font-weight: 800;
             color: #0f172a;
             line-height: 1.15;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
+            word-break: break-word;
         }}
         .kpi-pill {{
             display: inline-block;
             font-family: 'Inter', sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
-            padding: 4px 9px;
+            padding: 3px 8px;
             border-radius: 6px;
             width: fit-content;
             line-height: 1.25;
@@ -166,23 +184,27 @@ st.markdown(
         .pill-red   {{ background-color: #fee2e2; color: #991b1b; }}
         .pill-blue  {{ background-color: #dbeafe; color: #1e40af; }}
 
-        /* Styling Tab Navigasi Modern Tanpa Emotikon */
+        /* Styling Tab Navigasi Modern & Otomatis Wrap di Layar Sempit / HP */
         div[data-baseweb="tab-list"] {{
             background-color: #f1f5f9;
             padding: 6px;
             border-radius: 12px;
             gap: 6px;
             border: 1px solid #e2e8f0;
+            flex-wrap: wrap !important;
         }}
         button[data-baseweb="tab"] {{
             font-family: 'Plus Jakarta Sans', sans-serif !important;
-            font-size: 0.92rem !important;
+            font-size: 0.88rem !important;
             font-weight: 700 !important;
             color: #475569 !important;
             background-color: transparent !important;
             border-radius: 8px !important;
-            padding: 9px 16px !important;
+            padding: 8px 13px !important;
             border: none !important;
+            white-space: normal !important;
+            text-align: center !important;
+            line-height: 1.25 !important;
             transition: all 0.2s ease;
         }}
         button[data-baseweb="tab"]:hover {{
@@ -198,6 +220,12 @@ st.markdown(
             display: none !important;
         }}
 
+        /* Radio button horizontal agar rapi turun baris di HP */
+        div[role="radiogroup"] {{
+            flex-wrap: wrap !important;
+            gap: 0.4rem 1rem !important;
+        }}
+
         /* Kotak Kesimpulan Mudah Dipahami */
         .insight-card {{
             background-color: #f8fafc;
@@ -205,24 +233,57 @@ st.markdown(
             border-top: 1px solid #e2e8f0;
             border-right: 1px solid #e2e8f0;
             border-bottom: 1px solid #e2e8f0;
-            padding: 14px 18px;
+            padding: 13px 16px;
             border-radius: 0 10px 10px 0;
             margin-top: 0.5rem;
             margin-bottom: 1rem;
         }}
         .insight-card-title {{
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             font-weight: 700;
             color: #1e40af;
             margin-bottom: 5px;
         }}
         .insight-card-text {{
             font-family: 'Inter', sans-serif;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             color: #334155;
             line-height: 1.6;
             margin: 0;
+        }}
+
+        /* Penyesuaian Khusus Layar Tablet / Navbar Terbuka & HP */
+        @media (max-width: 992px) {{
+            .block-container {{
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }}
+            button[data-baseweb="tab"] {{
+                flex: 1 1 46% !important;
+                font-size: 0.84rem !important;
+                padding: 8px 10px !important;
+            }}
+        }}
+
+        @media (max-width: 640px) {{
+            .block-container {{
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+                padding-top: 2.6rem;
+            }}
+            .kpi-card {{
+                min-height: auto;
+                padding: 12px 14px;
+                margin-bottom: 0.55rem;
+            }}
+            .kpi-value {{
+                font-size: 1.32rem;
+            }}
+            button[data-baseweb="tab"] {{
+                flex: 1 1 100% !important;
+                font-size: 0.85rem !important;
+            }}
         }}
     </style>
     """,
@@ -230,23 +291,40 @@ st.markdown(
 )
 
 
-def apply_clean_chart_layout(fig, **kwargs):
-    """Menerapkan font dan tooltip (hover) yang lega dan anti-terpotong pada semua grafik."""
+def apply_clean_chart_layout(fig, has_legend: bool = False, **kwargs):
+    """Menerapkan tata letak grafik yang rapi di semua ukuran layar (desktop, navbar terbuka, & HP)."""
+    top_margin = 55 if has_legend else 20
     base_layout = dict(
         font=dict(family="Inter, sans-serif", size=12, color="#334155"),
-        title_font=dict(family="Plus Jakarta Sans, sans-serif", size=15, color="#0f172a"),
         hoverlabel=dict(
             bgcolor="#ffffff",
             bordercolor="#cbd5e1",
-            font=dict(family="Inter, sans-serif", size=13, color="#0f172a"),
+            font=dict(family="Inter, sans-serif", size=12, color="#0f172a"),
             namelength=-1
         ),
         plot_bgcolor="#ffffff",
-        paper_bgcolor="#ffffff"
+        paper_bgcolor="#ffffff",
+        margin=dict(t=top_margin, b=30, l=45, r=16)
     )
+    if has_legend:
+        base_layout["legend"] = dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="left",
+            x=0,
+            font=dict(size=11.5)
+        )
     base_layout.update(kwargs)
     fig.update_layout(**base_layout)
+    fig.update_xaxes(automargin=True)
+    fig.update_yaxes(automargin=True)
     return fig
+
+
+def render_chart_title(title: str):
+    """Menampilkan judul grafik terpisah di atas kanvas agar tidak pernah bertabrakan dengan legenda."""
+    st.markdown(f'<div class="chart-card-title">{title}</div>', unsafe_allow_html=True)
 
 
 def render_kpi_card(label: str, value: str, subtext: str, tone: str = "blue"):
@@ -321,7 +399,10 @@ def process_raw_workbook(xls: pd.ExcelFile) -> dict:
     df_resep = pd.read_excel(xls, sheet_name="Resep_Okt2026")
     df_kalender = pd.read_excel(xls, sheet_name="Kalender_Produksi")
 
-    cols_to_drop = [c for c in ["id_transaksi", "id_batch", "tempat_beli", "metode_bayar", "catatan_mentah"] if c in df_transaksi.columns]
+    cols_to_drop = [
+        c for c in ["id_transaksi", "id_batch", "tempat_beli", "metode_bayar", "catatan_mentah"]
+        if c in df_transaksi.columns
+    ]
     df_transaksi_clean = add_year_month_cols(df_transaksi.drop(columns=cols_to_drop).copy())
     df_transaksi_clean["bahan"] = df_transaksi_clean["bahan"].replace(MAPPING_BAHAN_STD)
     df_transaksi_clean["status_kelengkapan"] = np.where(
@@ -340,7 +421,9 @@ def process_raw_workbook(xls: pd.ExcelFile) -> dict:
     df_harga_clean = add_year_month_cols(df_harga.copy())
 
     df_resep_bahan = df_resep.iloc[:10].copy()
-    df_resep_bahan["kebutuhan_per_10_pouch"] = pd.to_numeric(df_resep_bahan["kebutuhan_per_10_pouch"], errors="coerce")
+    df_resep_bahan["kebutuhan_per_10_pouch"] = pd.to_numeric(
+        df_resep_bahan["kebutuhan_per_10_pouch"], errors="coerce"
+    )
 
     df_kalender_clean = add_year_month_cols(df_kalender.copy())
 
@@ -446,7 +529,11 @@ def generate_fallback_dummy_data() -> dict:
         scale = b["jumlah_pouch"] / 10.0
         for nama, sat, base_qty, miss_prob in bahan_list:
             resep_qty = round(base_qty * scale, 2)
-            aktual_qty = round(max(0.45, resep_qty * rng.uniform(0.70, 1.30)), 2) if nama == "Minyak goreng" else round(resep_qty * rng.uniform(0.95, 1.05), 2)
+            aktual_qty = (
+                round(max(0.45, resep_qty * rng.uniform(0.70, 1.30)), 2)
+                if nama == "Minyak goreng"
+                else round(resep_qty * rng.uniform(0.95, 1.05), 2)
+            )
             trx_rows.append({
                 "tanggal": b["tanggal"], "bulan": b["bulan"], "tahun": b["tahun"], "bulan_num": b["bulan_num"],
                 "jenis_transaksi": "Pemakaian", "bahan": nama, "satuan": sat,
@@ -681,9 +768,10 @@ with tab_keuangan:
     if df_batch_f.empty:
         st.warning("Tidak ada data transaksi pada rentang waktu yang dipilih.")
     else:
-        col_bul, col_thn = st.columns([1.55, 1])
+        col_bul, col_thn = st.columns([1.45, 1])
 
         with col_bul:
+            render_chart_title("Tren Bulanan (Juta Rupiah)")
             rev_bul = (
                 df_batch_f.groupby("bulan", as_index=False)
                 .agg(
@@ -696,9 +784,9 @@ with tab_keuangan:
             fig_rev_b = go.Figure()
             fig_rev_b.add_trace(go.Scatter(
                 x=rev_bul["bulan"], y=rev_bul["pendapatan"] / 1e6,
-                name="Pendapatan (Omzet)", mode="lines+markers",
+                name="Pendapatan", mode="lines+markers",
                 line=dict(color="#1d4ed8", width=2.8),
-                hovertemplate="Rp%{y:.2f} Juta<extra>Pendapatan (Omzet)</extra>"
+                hovertemplate="Rp%{y:.2f} Juta<extra>Pendapatan</extra>"
             ))
             fig_rev_b.add_trace(go.Scatter(
                 x=rev_bul["bulan"], y=rev_bul["pengeluaran"] / 1e6,
@@ -714,16 +802,15 @@ with tab_keuangan:
             ))
             apply_clean_chart_layout(
                 fig_rev_b,
-                title="Tren Bulanan (Juta Rupiah)",
+                has_legend=True,
                 yaxis_title="Juta Rupiah (Rp)",
-                height=390,
-                hovermode="x unified",
-                legend=dict(orientation="h", yanchor="bottom", y=1.03, xanchor="right", x=1),
-                margin=dict(t=65, b=30, l=50, r=20)
+                height=370,
+                hovermode="x unified"
             )
-            st.plotly_chart(fig_rev_b, use_container_width=True)
+            st.plotly_chart(fig_rev_b, use_container_width=True, config=PLOTLY_CONFIG)
 
         with col_thn:
+            render_chart_title("Total Tahunan (Juta Rupiah)")
             rev_thn = (
                 df_batch_f.groupby("tahun", as_index=False)
                 .agg(
@@ -755,16 +842,14 @@ with tab_keuangan:
             ))
             apply_clean_chart_layout(
                 fig_rev_t,
-                title="Total Tahunan (Juta Rupiah)",
+                has_legend=True,
                 barmode="group",
                 yaxis_title="Juta Rupiah (Rp)",
                 yaxis_range=[0, (rev_thn["pendapatan"].max() / 1e6) * 1.28],
-                height=390,
-                hovermode="x unified",
-                legend=dict(orientation="h", yanchor="bottom", y=1.03, xanchor="right", x=1),
-                margin=dict(t=65, b=30, l=50, r=20)
+                height=370,
+                hovermode="x unified"
             )
-            st.plotly_chart(fig_rev_t, use_container_width=True)
+            st.plotly_chart(fig_rev_t, use_container_width=True, config=PLOTLY_CONFIG)
 
         render_insight_box(
             "💡 Apa Arti Grafik Ini?",
@@ -806,13 +891,12 @@ with tab_keuangan:
         fig_res.add_hline(y=0, line_dash="dash", line_color="#475569", annotation_text="Batas Impas (Rp0)")
         apply_clean_chart_layout(
             fig_res,
-            height=370,
+            has_legend=True,
+            height=360,
             yaxis_title="Keuntungan per 10 Pouch (Rp)",
-            hovermode="x unified",
-            legend=dict(orientation="h", yanchor="bottom", y=1.03, xanchor="right", x=1),
-            margin=dict(t=45, b=30, l=60, r=20)
+            hovermode="x unified"
         )
-        st.plotly_chart(fig_res, use_container_width=True)
+        st.plotly_chart(fig_res, use_container_width=True, config=PLOTLY_CONFIG)
 
         render_insight_box(
             "💡 Apa Arti Grafik Ini?",
@@ -866,17 +950,19 @@ with tab_batch:
             ),
             secondary_y=True
         )
-        fig_b.add_hline(y=17000, line_dash="dash", line_color="#16a34a", annotation_text="Harga Jual Awal (Rp17.000)", secondary_y=False)
+        fig_b.add_hline(
+            y=17000, line_dash="dash", line_color="#16a34a",
+            annotation_text="Harga Jual Awal (Rp17.000)", secondary_y=False
+        )
         apply_clean_chart_layout(
             fig_b,
-            height=430,
-            hovermode="x unified",
-            legend=dict(orientation="h", yanchor="bottom", y=1.03, xanchor="right", x=1),
-            margin=dict(t=55, b=30, l=60, r=60)
+            has_legend=True,
+            height=410,
+            hovermode="x unified"
         )
-        fig_b.update_yaxes(title_text="Modal per Pouch (Rp)", range=[0, 27500], secondary_y=False)
-        fig_b.update_yaxes(title_text="Persentase Kejadian Rugi (%)", range=[-5, 115], secondary_y=True)
-        st.plotly_chart(fig_b, use_container_width=True)
+        fig_b.update_yaxes(title_text="Modal per Pouch (Rp)", range=[0, 27500], secondary_y=False, automargin=True)
+        fig_b.update_yaxes(title_text="Kejadian Rugi (%)", range=[-5, 115], secondary_y=True, automargin=True)
+        st.plotly_chart(fig_b, use_container_width=True, config=PLOTLY_CONFIG)
 
         render_insight_box(
             "💡 Saran Praktis Produksi:",
@@ -904,7 +990,12 @@ with tab_batch:
     with r1:
         render_kpi_card("Total Biaya Belanja & Operasional", f"Rp{est_total:,.0f}", f"Produksi {sim_pouch} pouch", "blue")
     with r2:
-        render_kpi_card("Modal per 1 Pouch", f"Rp{est_hpp:,.0f}", f"Selisih Rp{sim_jual - est_hpp:,.0f} dari harga jual", "green" if est_hpp < sim_jual else "red")
+        render_kpi_card(
+            "Modal per 1 Pouch",
+            f"Rp{est_hpp:,.0f}",
+            f"Selisih Rp{sim_jual - est_hpp:,.0f} dari harga jual",
+            "green" if est_hpp < sim_jual else "red"
+        )
     with r3:
         render_kpi_card(
             "Perkiraan Keuntungan Bersih",
@@ -950,11 +1041,11 @@ with tab_audit:
             )
             apply_clean_chart_layout(
                 fig_m,
-                height=400,
-                xaxis_range=[0, max(22, eda_miss["persen"].max() + 6)],
-                margin=dict(t=15, b=25, l=10, r=20)
+                has_legend=False,
+                height=390,
+                xaxis_range=[0, max(24, eda_miss["persen"].max() + 7)]
             )
-            st.plotly_chart(fig_m, use_container_width=True)
+            st.plotly_chart(fig_m, use_container_width=True, config=PLOTLY_CONFIG)
 
     with col_kanan:
         render_section_header(
@@ -965,7 +1056,9 @@ with tab_audit:
         if df_pakai_f.empty:
             st.info("Tidak ada data pemakaian bahan pada rentang waktu ini.")
         else:
-            df_pakai_f["selisih_pct"] = ((df_pakai_f["jumlah"] - df_pakai_f["jumlah_resep"]).abs() / df_pakai_f["jumlah_resep"]) * 100
+            df_pakai_f["selisih_pct"] = (
+                (df_pakai_f["jumlah"] - df_pakai_f["jumlah_resep"]).abs() / df_pakai_f["jumlah_resep"]
+            ) * 100
             eda_dev = (
                 df_pakai_f.groupby("bahan", as_index=False)
                 .agg(rata_selisih=("selisih_pct", "mean"))
@@ -986,11 +1079,11 @@ with tab_audit:
             )
             apply_clean_chart_layout(
                 fig_d,
-                height=400,
-                xaxis_range=[0, max(36, eda_dev["rata_selisih"].max() + 6)],
-                margin=dict(t=15, b=25, l=10, r=20)
+                has_legend=False,
+                height=390,
+                xaxis_range=[0, max(38, eda_dev["rata_selisih"].max() + 7)]
             )
-            st.plotly_chart(fig_d, use_container_width=True)
+            st.plotly_chart(fig_d, use_container_width=True, config=PLOTLY_CONFIG)
 
     render_insight_box(
         "💡 Apa Arti Kedua Grafik Ini?",
@@ -1009,7 +1102,9 @@ with tab_audit:
     if hanya_kosong:
         df_beli_tbl = df_beli_tbl[df_beli_tbl["status_kelengkapan"] == "Pembelian Tanpa Harga"]
 
-    df_beli_tbl = df_beli_tbl[["tanggal", "bahan", "jumlah", "satuan", "total_nilai", "status_kelengkapan"]].sort_values(by="tanggal", ascending=False)
+    df_beli_tbl = df_beli_tbl[["tanggal", "bahan", "jumlah", "satuan", "total_nilai", "status_kelengkapan"]].sort_values(
+        by="tanggal", ascending=False
+    )
     if df_beli_tbl.empty:
         st.success("Semua transaksi belanja pada rentang waktu ini sudah memiliki catatan harga yang lengkap!")
     else:
@@ -1032,6 +1127,7 @@ with tab_jadwal:
         urutan_hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
 
         with c_h:
+            render_chart_title("Total Produksi per Hari")
             eda_h = df_kal_f.groupby("hari", as_index=False).agg(
                 total_pouch=("total_pouch", "sum"),
                 total_batch=("jumlah_produksi", "sum")
@@ -1043,7 +1139,6 @@ with tab_jadwal:
                 eda_h, x="hari", y="total_pouch",
                 text=[f"{p:,}" for p in eda_h["total_pouch"]],
                 labels={"hari": "Hari", "total_pouch": "Total Pouch Diproduksi"},
-                title="Total Produksi per Hari",
                 color=eda_h["total_pouch"] >= eda_h["total_pouch"].quantile(0.7),
                 color_discrete_map={True: "#dc2626", False: "#2563eb"}
             )
@@ -1054,18 +1149,18 @@ with tab_jadwal:
             )
             apply_clean_chart_layout(
                 fig_h,
-                height=380,
-                yaxis_range=[0, eda_h["total_pouch"].max() * 1.22],
-                margin=dict(t=45, b=25, l=50, r=20)
+                has_legend=False,
+                height=360,
+                yaxis_range=[0, eda_h["total_pouch"].max() * 1.22]
             )
-            st.plotly_chart(fig_h, use_container_width=True)
+            st.plotly_chart(fig_h, use_container_width=True, config=PLOTLY_CONFIG)
 
         with c_b:
+            render_chart_title("Volume Produksi Bulanan (Pouch)")
             eda_b = df_kal_f.groupby("bulan", as_index=False).agg(total_pouch=("total_pouch", "sum")).sort_values("bulan")
             fig_bul = px.line(
                 eda_b, x="bulan", y="total_pouch", markers=True,
-                labels={"bulan": "Bulan", "total_pouch": "Total Pouch"},
-                title="Volume Produksi Bulanan (Pouch)"
+                labels={"bulan": "Bulan", "total_pouch": "Total Pouch"}
             )
             fig_bul.update_traces(
                 line=dict(color="#1d4ed8", width=2.5),
@@ -1073,11 +1168,11 @@ with tab_jadwal:
             )
             apply_clean_chart_layout(
                 fig_bul,
-                height=380,
-                hovermode="x unified",
-                margin=dict(t=45, b=25, l=50, r=20)
+                has_legend=False,
+                height=360,
+                hovermode="x unified"
             )
-            st.plotly_chart(fig_bul, use_container_width=True)
+            st.plotly_chart(fig_bul, use_container_width=True, config=PLOTLY_CONFIG)
 
         render_insight_box(
             "💡 Saran Persiapan Stok:",
