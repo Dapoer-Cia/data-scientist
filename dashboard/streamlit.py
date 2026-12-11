@@ -71,7 +71,7 @@ st.markdown(
         }}
         .sidebar-brand span {{
             font-family: 'Sora', sans-serif;
-            color: #1d4ed8;
+            color: #A83035;
         }}
 
         /* 1. HEADLINE UTAMA HALAMAN (Di Tengah, Responsif) */
@@ -94,7 +94,7 @@ st.markdown(
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: clamp(0.95rem, 1.3vw, 1.08rem);
             font-weight: 700;
-            color: #1d4ed8;
+            color: #A83035;
         }}
 
         /* 2. SUB-HEADLINE (Judul Bagian & Grafik) */
@@ -585,8 +585,7 @@ with st.sidebar:
         "Pilih sumber data:",
         options=[
             "Data Tersimpan (Otomatis)",
-            "Unggah File Excel Baru (.xlsx)",
-            "Sinkronisasi API Web Backend"
+            "Unggah File Excel Baru (.xlsx)"
         ],
         index=0
     )
@@ -607,21 +606,6 @@ with st.sidebar:
             except Exception as e:
                 st.error(f"Gagal membaca file: {e}")
 
-    elif sumber_mode == "Sinkronisasi API Web Backend":
-        api_endpoint = st.text_input(
-            "Alamat Endpoint API:",
-            value=default_api_url,
-            placeholder="https://api.dapoercia.id/v1/export"
-        )
-        if st.button("Muat Ulang Data API", use_container_width=True):
-            st.cache_data.clear()
-        if api_endpoint:
-            try:
-                data_dict = fetch_data_from_fullstack_api(api_endpoint)
-                st.success("Terhubung ke API Backend")
-            except Exception as e:
-                st.warning(f"API belum merespons ({e}). Menggunakan data lokal.")
-
     if data_dict is None:
         if os.path.exists("dataset_onde_ketawa_clean.xlsx"):
             data_dict = load_excel_any_format("dataset_onde_ketawa_clean.xlsx")
@@ -630,9 +614,6 @@ with st.sidebar:
         else:
             data_dict = generate_fallback_dummy_data()
             is_dummy_active = True
-
-    if is_dummy_active:
-        st.caption("Menampilkan data simulasi (file Excel lokal belum ditemukan).")
 
     st.divider()
     st.markdown("**2. Filter Rentang Waktu**")
