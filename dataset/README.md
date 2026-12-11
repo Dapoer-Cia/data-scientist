@@ -100,8 +100,3 @@ Dataset khusus yang telah disiapkan melalui `Data_Wrangling_&_EDA.ipynb` untuk m
 | 10 | `garam_sdt` | `float64` | **Target (`Y`)** | sendok teh (`sdt`) | `0.1 – 7.5` | `0.25`, `1.5`, `1.25` | Jumlah pemakaian aktual **garam** untuk batch tersebut dalam satuan sendok teh. |
 | 11 | `minyak_goreng_l` | `float64` | **Target (`Y`)** | liter (`L`) | `0.37 – 6.0` | `1.07`, `2.82`, `2.53` | Jumlah pemakaian aktual **minyak goreng** untuk batch tersebut dalam satuan liter. |
 | 12 | `packaging_pouch_pcs` | `int64` | **Target (`Y`)** | buah (`pcs`) | `5 – 50` | `5`, `30`, `25` | Jumlah pemakaian aktual **kemasan pouch** untuk batch tersebut. |
-
-### Catatan Penggunaan untuk Tim AI
-- **Tanpa nilai kosong:** Seluruh `188` baris pada `Data_Training_MLP` memiliki `0` missing values.
-- **Satuan konsisten per kolom:** Setiap kolom target sudah memiliki satuan tetap yang tercantum pada akhiran nama kolom (`_gr`, `_butir`, `_sdt`, `_l`, `_pcs`).
-- **Perhatikan outlier:** Pada kolom `wijen_gr`, nilai maksimum mencapai `15.900 gr` — pertimbangkan untuk mengecek atau menangani outlier saat *preprocessing* / *feature engineering* sebelum melatih model.
