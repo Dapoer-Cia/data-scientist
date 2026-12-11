@@ -18,27 +18,27 @@ Dataset awal (sumber utama) yang berisi catatan operasional produksi, transaksi 
 
 ### Daftar Sheet
 
-1. **`Transaksi_Stok`** (`2.570 baris × 20 kolom`)
+1. **`Transaksi_Stok`**
    - Mencatat seluruh riwayat pergerakan stok bahan baku (pembelian dan pemakaian per batch produksi).
    - **Kolom utama:** `id_transaksi`, `tanggal`, `jenis_transaksi`, `id_batch`, `jumlah_pouch_batch`, `bahan`, `jumlah`, `jumlah_resep`, `satuan`, `kemasan`, `ukuran_kemasan`, `jumlah_kemasan`, `harga_kemasan`, `harga_per_satuan`, `total_nilai`, `stok_sebelum`, `stok_sesudah`, `tempat_beli`, `metode_bayar`, `catatan_mentah`.
 
-2. **`Rekap_Batch`** (`222 baris × 23 kolom`)
+2. **`Rekap_Batch`**
    - Merangkum informasi penjualan, rincian biaya bahan per jenis bahan, biaya operasional (`tenaga_kerja`, `transportasi`), pemasukan, laba bersih, dan HPP per pouch untuk setiap batch produksi.
    - **Kolom utama:** `id_batch`, `tanggal`, `jumlah_pouch`, `pouch_sendiri`, `pouch_reseller`, `harga_sendiri`, `harga_reseller`, `pemasukan`, `biaya_*` (10 bahan), `tenaga_kerja`, `transportasi`, `total_pengeluaran`, `laba_bersih`, `hpp_per_pouch`.
 
-3. **`Laporan_Bulanan`** (`330 baris × 10 kolom`)
+3. **`Laporan_Bulanan`**
    - Rekapitulasi stok awal, total pembelian (jumlah & nilai), total pemakaian (jumlah & nilai), serta sisa stok tiap bahan per bulan.
    - **Kolom:** `bulan`, `bahan`, `satuan`, `stok_awal`, `pembelian_jumlah`, `pembelian_nilai`, `pemakaian_jumlah`, `pemakaian_nilai`, `sisa_stok`, `sisa_stok_nilai`.
 
-4. **`Harga_Bulanan`** (`34 baris × 17 kolom`)
+4. **`Harga_Bulanan`**
    - Melacak fluktuasi harga kemasan 10 bahan baku setiap bulan beserta kalkulasi biaya bahan, biaya total, harga jual (sendiri & reseller), dan estimasi laba per 10 pouch.
    - **Kolom utama:** `bulan`, kolom harga per kemasan untuk 10 bahan baku, `biaya_bahan_per_10_pouch`, `harga_jual_sendiri`, `harga_jual_reseller`, `biaya_total_per_10_pouch`, `laba_per_10_pouch_sendiri`, `laba_per_10_pouch_reseller`.
 
-5. **`Resep_Okt2026`** (`15 baris × 7 kolom`)
+5. **`Resep_Okt2026`**
    - Acuan standar resep kebutuhan bahan baku dan komponen biaya tetap per 10 pouch per Oktober 2026.
    - **Kolom:** `bahan`, `kebutuhan_per_10_pouch`, `satuan`, `kemasan_acuan`, `harga_kemasan_okt2026`, `harga_per_satuan`, `biaya_per_10_pouch`.
 
-6. **`Kalender_Produksi`** (`1.004 baris × 6 kolom`)
+6. **`Kalender_Produksi`**
    - Catatan harian aktivitas produksi (ada/tidaknya produksi, jumlah produksi, total pouch yang dihasilkan, ID batch, dan jumlah item yang dibeli).
    - **Kolom:** `tanggal`, `hari`, `jumlah_produksi`, `total_pouch`, `id_batch`, `jumlah_item_dibeli`.
 
@@ -50,25 +50,25 @@ Dataset bersih hasil proses *data cleaning* dan *preprocessing* dari `Data_Wrang
 
 ### Daftar Sheet
 
-1. **`Transaksi_Stok_Clean`** (`2.570 baris × 17 kolom`)
+1. **`Transaksi_Stok_Clean`**
    - Versi bersih dari `Transaksi_Stok` (kolom mentah seperti `id_transaksi`, `id_batch`, `tempat_beli`, `metode_bayar`, `catatan_mentah` dihapus) dan ditambah kolom turunan `bulan` serta `status_kelengkapan`.
 
-2. **`Rekap_Batch_Clean`** (`220 baris × 27 kolom`)
-   - Versi bersih dari `Rekap_Batch` (220 batch valid) dengan tambahan kolom turunan `bulan`, `tahun`, `status_laba` (`Untung`/`Rugi`), dan `harga_jual_per_pouch`.
+2. **`Rekap_Batch_Clean`**
+   - Versi bersih dari `Rekap_Batch` dengan tambahan kolom turunan `bulan`, `tahun`, `status_laba` (`Untung`/`Rugi`), dan `harga_jual_per_pouch`.
 
-3. **`Laporan_Bulanan_Clean`** (`330 baris × 10 kolom`)
+3. **`Laporan_Bulanan_Clean`**
    - Rekapitulasi bulanan stok dan nilai bahan baku yang telah dibersihkan.
 
-4. **`Harga_Bulanan_Clean`** (`34 baris × 18 kolom`)
+4. **`Harga_Bulanan_Clean`**
    - Versi bersih dari `Harga_Bulanan` dengan tambahan kolom `tahun` untuk keperluan agregasi dan filter waktu.
 
-5. **`Resep_Bahan_Clean`** (`10 baris × 7 kolom`)
+5. **`Resep_Bahan_Clean`**
    - Daftar 10 bahan baku utama dari standar resep `Resep_Okt2026` (terpisah dari komponen biaya tetap).
 
-6. **`Resep_Biaya_Tetap`** (`5 baris × 7 kolom`)
+6. **`Resep_Biaya_Tetap`**
    - Daftar 5 komponen biaya tetap/non-bahan per 10 pouch yang dipisahkan dari `Resep_Okt2026`.
 
-7. **`Kalender_Produksi_Clean`** (`1.004 baris × 7 kolom`)
+7. **`Kalender_Produksi_Clean`**
    - Versi bersih dari `Kalender_Produksi` dengan tambahan kolom `bulan`.
 
 ---
@@ -78,7 +78,7 @@ Dataset bersih hasil proses *data cleaning* dan *preprocessing* dari `Data_Wrang
 Dataset khusus yang telah disiapkan melalui `Data_Wrangling_&_EDA.ipynb` untuk melatih model regresi prediksi kebutuhan bahan baku oleh **Tim AI** dan pada folder **`model_prediksi/`**.
 
 - **Nama Sheet:** `Data_Training_MLP`
-- **Dimensi:** `188 baris × 12 kolom` (setiap baris merepresentasikan 1 batch produksi yang bersih dan lengkap, tanpa *missing value* / `0` nilai `null` di seluruh kolom).
+- **Karakteristik:** Setiap baris merepresentasikan 1 batch produksi yang bersih dan lengkap, tanpa *missing value* (`0` nilai `null` di seluruh kolom).
 - **Skema Pemodelan:**
   - **Identifier:** `id_batch` (tidak digunakan sebagai fitur latih)
   - **Fitur Input (`X`):** `jumlah_pouch (X)`
