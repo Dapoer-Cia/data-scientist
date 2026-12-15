@@ -9,6 +9,7 @@ Folder ini berisi seluruh dataset yang digunakan dalam proyek Data Science UMKM 
 | `dataset_onde_ketawa_final.xlsx` | Dataset awal (input) operasional UMKM | 6 | `data_wrangling_&_eda/` |
 | `dataset_onde_ketawa_clean.xlsx` | Dataset bersih hasil *data wrangling* | 7 | `dashboard/`, `model_prediksi/` |
 | `dataset_training_mlp.xlsx` | Dataset siap latih (*training*) model regresi MLP | 1 | Tim AI, `model_prediksi/` |
+| `kamus_standarisasi.xlsx` | Kamus pemetaan & standardisasi entitas (bahan, satuan, harga) | 1 | Program Backend (BE) Tim AI |
 
 ---
 
@@ -100,3 +101,18 @@ Dataset khusus yang telah disiapkan melalui `Data_Wrangling_&_EDA.ipynb` untuk m
 | 10 | `garam_sdt` | `float64` | **Target (`Y`)** | sendok teh (`sdt`) | `0.1 – 7.5` | `0.25`, `1.5`, `1.25` | Jumlah pemakaian aktual **garam** untuk batch tersebut dalam satuan sendok teh. |
 | 11 | `minyak_goreng_l` | `float64` | **Target (`Y`)** | liter (`L`) | `0.37 – 6.0` | `1.07`, `2.82`, `2.53` | Jumlah pemakaian aktual **minyak goreng** untuk batch tersebut dalam satuan liter. |
 | 12 | `packaging_pouch_pcs` | `int64` | **Target (`Y`)** | buah (`pcs`) | `5 – 50` | `5`, `30`, `25` | Jumlah pemakaian aktual **kemasan pouch** untuk batch tersebut. |
+
+---
+
+## 4. `kamus_standarisasi.xlsx`
+
+Kamus pemetaan (*mapping*) dan standardisasi entitas teks mentah ke format baku yang digunakan di **program backend (BE) Tim AI** untuk menormalisasi input bahan, satuan, dan penulisan harga.
+
+- **Nama Sheet:** `kamus_standarisasi`
+- **Kolom:**
+  - `alias` — Variasi penulisan mentah/tidak baku yang mungkin muncul pada input (seperti singkatan, salah ketik, merek, istilah lisan, variasi satuan, atau format penulisan harga).
+  - `standar` — Bentuk nama atau format standar hasil pemetaan.
+  - `tipe_entitas` — Kategori entitas yang distandardisasi (`BAHAN`, `SATUAN`, `HARGA`).
+  - `jenis_alias` — Jenis variasi alias (`nama_baku`, `singkatan`, `salah_ketik`, `merek`, `istilah_lisan`, `generik`, `merek_gabungan`, `variasi_satuan`, `penulisan_harga`).
+  - `konversi_ke_standar` — Nilai atau faktor konversi menuju satuan/format standar (jika berlaku).
+  - `catatan` — Keterangan tambahan terkait aturan pemetaan atau konversi.
