@@ -17,6 +17,7 @@ Berisi seluruh file dataset proyek beserta kamus data (*data dictionary*) yang m
 - `dataset_onde_ketawa_final.xlsx` — Dataset awal (input) operasional UMKM.
 - `dataset_onde_ketawa_clean.xlsx` — Dataset bersih hasil *data wrangling* untuk `dashboard/` dan `model_prediksi/`.
 - `dataset_training_mlp.xlsx` — Dataset siap latih (*training*) model regresi MLP beserta kamus data detail per kolom untuk tim AI dan `model_prediksi/`.
+- `kamus_standarisasi.xlsx` — Kamus pemetaan & standardisasi entitas (bahan, satuan, harga) yang digunakan pada program backend (BE) Tim AI.
 
 ### 2. [data_wrangling_&_eda](data_wrangling_&_eda/README.md)
 Berisi proses *data cleaning*, *preprocessing*, dan Exploratory Data Analysis (EDA) menggunakan `Data_Wrangling_&_EDA.ipynb`.
